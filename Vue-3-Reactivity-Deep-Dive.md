@@ -1,21 +1,18 @@
-Vue 3 Reactivity Deep Dive
-======
-
 The following summary only refers to Vue **3** and ~~not Vue **2**~~. 
 
 If you are not familiar with reactivity at all, it is recommended to read the [Vue introduction](https://vuejs.org/guide/extras/reactivity-in-depth.html) first.
 
 ### Contents
 
-* [1. Defining reactive variables](#-1-defining-reactive-variables)
-* [2. Comparison of ref() and reactive()](#comparison)
-* [3. Handling reactive variables](#handling)
-* [4. Readable vs. writeable reactive variables](#readable)
-* [5. Deep vs. shallow reactive variables](#depths)
-* [6. Type checking reactive variables](#checking)
-* [7. Getting the raw unreactive value of reactive variables](#raw)
-* [8. Watching reactive variables](#watching)
-* [9. Create customized reactive variables with customRef()](#custom)
+* [1. Defining reactive variables](#1-defining-reactive-variables)
+* [2. Comparison of ref() and reactive()](#2-comparison-of-ref-and-reactive)
+* [3. Handling reactive variables](#3-handling-reactive-variables)
+* [4. Readable vs. writeable reactive variables](#4-readable-vs-writeable-reactive-variables)
+* [5. Deep vs. shallow reactive variables](#5-deep-vs-shallow-reactive-variables)
+* [6. Type checking reactive variables](#6-type-checking-reactive-variables)
+* [7. Getting the raw unreactive value of reactive variables](#7-get-the-raw-data-of-a-reactive-variable)
+* [8. Watching reactive variables](#8-watching-reactive-variables)
+* [9. Create customized reactive variables with customRef()](#9-create-customized-reactive-variables-with-customref)
 
 ## 1. Defining reactive variables
 
@@ -106,7 +103,7 @@ const fullnameSet = computed({
 ~~~
 
 
-## [2. Comparison of ref() and reactive()] {#comparison}
+## 2. Comparison of ref() and reactive()
 
 A `ref` **can be understood** as a `reactive`, but with only a **single property `value`**.
 
@@ -146,7 +143,7 @@ typeof(prim.value);     // "number"
 * Use `reactive` for **object values** (including arrays)
 * Use `ref` for **object values** (including arrays), when you want to be able to reassign the entire object (e.g. when loading data from the server).
 
-## [3. Handling reactive variables] {#handling}
+## 3. Handling reactive variables
 
 ### Getting values
 
@@ -330,7 +327,7 @@ arr.value.splice(1,1,'new');              // triggers reactivity
 Object.assign(obj.value, {'test': 10});   // triggers reactivity
 ~~~
 
-## [4. Readable vs. writeable reactive variables] {#readable}
+## 4. Readable vs. writeable reactive variables
 
 By default `reactive` objects and `ref`s are **readable** and **writable**. But for both objects, alternatives exist to make them **readonly**.
 
@@ -373,7 +370,7 @@ let a = clone.foo;  // 200
 ~~~
 
 
-## [5. Deep vs. shallow reactive variables] {#depths}
+## 5. Deep vs. shallow reactive variables
 
 By default `reactive` objects and `ref`s are **deep** in their reactivity. 
 
@@ -427,7 +424,7 @@ shallow.value = { other: 'test' };  // triggers reactivity
 shallow.value.other = 300;          // will NOT trigger reactivity !!
 ~~~
 
-## [6. Type checking reactive variables] {#checking}
+## 6. Type checking reactive variables
 
 Vue offers a variety of utility functions to check the type and state of reactive variables.
 
@@ -445,7 +442,7 @@ Vue offers a variety of utility functions to check the type and state of reactiv
 The undocumented **isShallow** function (available as of Vue version > "3.2.23") returns `true` for all shallow reactives `shallowReactive`, `shallowReadonly` **and** `shallowRef`.
 
 
-## [7. Get the raw data of a reactive variable] {#raw}
+## 7. Get the raw data of a reactive variable
 
 **toRaw()**
 * unwraps a `reactive` object.
@@ -478,7 +475,7 @@ function rawValue(value){
 
 > Beware: the returned value is **not reactive** anymore. You cannot watch a rawValue for updates. E.g. if you debug a rawValue in a Vue template, it will not update, but always show its initial value.
 
-## [8. Watching reactive variables] {#watching}
+## 8. Watching reactive variables
 
 While reactive variables are not to be used to execute any application logic (as variables they should return a value), watchers are there to execute application logic, everytime a reactive variable was updated. E.g. Vue's rendering logic is based on watchers to re-render HTML when a reactive variable was updated.
 
@@ -623,7 +620,7 @@ watchEffect(() => console.log('update', obj));
 watch(obj, () => console.log('update', obj), { deep: true, immediate: true });
 ~~~
 
-## [9. Create customized reactive variables with customRef()] {#custom}
+## 9. Create customized reactive variables with customRef()
 
 Creates a customized ref with explicit control over its dependency tracking and updates triggering.
 * `customRef()` expects a factory function, which receives `track` and `trigger` functions as arguments and should return an object with `get` and `set` methods.
