@@ -7,7 +7,7 @@ If you are not familiar with reactivity at all, it is recommended to read the [V
 
 ### Contents
 
-* [1. Defining reactive variables](#definition)
+* [1. Defining reactive variables](#-1-defining-reactive-variables)
 * [2. Comparison of ref() and reactive()](#comparison)
 * [3. Handling reactive variables](#handling)
 * [4. Readable vs. writeable reactive variables](#readable)
@@ -17,7 +17,7 @@ If you are not familiar with reactivity at all, it is recommended to read the [V
 * [8. Watching reactive variables](#watching)
 * [9. Create customized reactive variables with customRef()](#custom)
 
-## [1. Defining reactive variables]{#definition}
+## 1. Defining reactive variables
 
 * To create reactive variables the `ref` resp. `reactive` function needs to be used.
 * `reactive` is to make **objects** reactive. 
